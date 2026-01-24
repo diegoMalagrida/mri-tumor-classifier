@@ -1,0 +1,45 @@
+{
+    "categories": [
+        {
+            "name": "Glioma",
+            "folder": "glioma",
+            "samples": [
+                "Te-glTr_0000.jpg",
+                "Te-glTr_0001.jpg",
+                "Te-glTr_0002.jpg",
+                "Te-glTr_0003.jpg"
+            ]
+        },
+        {
+            "name": "Meningioma",
+            "folder": "meningioma",
+            "samples": [
+                "Te-meTr_0000.jpg",
+                "Te-meTr_0001.jpg",
+                "Te-meTr_0002.jpg",
+                "Te-meTr_0003.jpg"
+            ]
+        },
+        {
+            "name": "No Tumor",
+            "folder": "notumor",
+            "samples": [
+                "Te-noTr_0000.jpg",
+                "Te-noTr_0001.jpg",
+                "Te-noTr_0002.jpg",
+                "Te-noTr_0003.jpg"
+            ]
+        },
+        {
+            "name": "Pituitary",
+            "folder": "pituitary",
+            "samples": [
+                "Te-piTr_0000.jpg",
+                "Te-piTr_0001.jpg",
+                "Te-piTr_0002.jpg",
+                "Te-piTr_0003.jpg"
+            ]
+        }
+    ],
+    "base_path": "../dataset/Testing/"
+}
