@@ -1,6 +1,7 @@
+// Global variables
 const URL_MODEL = "../model/";
 let model;
-let fullManifest;
+let fullManifest; // json with iamges for galery
 
 const predEl = document.getElementById("pred");
 const confEl = document.getElementById("conf");
@@ -147,7 +148,6 @@ async function runFullValidation() {
   const total = allImages.length;
   let processed = 0;
 
-  // ✅ Ajusta esto
   const CONCURRENCY = 6;
   let currentIndex = 0;
 
@@ -190,7 +190,6 @@ async function runFullValidation() {
       processed++;
       if (processed % 5 === 0) updateProgress();
 
-      // ✅ evita congelar UI y deja respirar al GC
       if (processed % 25 === 0) {
         await new Promise(r => setTimeout(r, 0));
       }
