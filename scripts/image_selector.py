@@ -6,15 +6,15 @@ from pathlib import Path
 # ====== CONFIG ======
 DATASET_ROOT = Path("dataset")
 
-SPLIT_NAME = "Training"
-N_PER_CLASS = 500
+SPLIT_NAME = "Testing"
+N_PER_CLASS = 100
 SEED = 42
 
 # If True -> move files instead of copying
 MOVE_FILES = True
 
 # Output dataset folder
-OUT_ROOT = Path("dataset_800")
+OUT_ROOT = Path("testing2")
 
 # Only match common image extensions
 IMG_EXTS = {".jpg", ".jpeg", ".png"}
@@ -22,6 +22,10 @@ IMG_EXTS = {".jpg", ".jpeg", ".png"}
 # Required image size
 REQ_W = 512
 REQ_H = 512
+
+# If True -> only accept images that are REQ_W x REQ_H
+# If False -> accept all images regardless of size
+SIZE_FILTER = False
 # ====================
 
 
@@ -110,6 +114,9 @@ def get_image_size(path: Path):
 
 
 def is_required_size(img_path: Path) -> bool:
+    if not SIZE_FILTER:
+        return True
+
     w, h = get_image_size(img_path)
     return (w == REQ_W) and (h == REQ_H)
 
@@ -134,7 +141,11 @@ def main():
     print(f"Mode:   {'MOVE' if MOVE_FILES else 'COPY'}")
     print(f"Seed:   {SEED}")
     print(f"Images per class: {N_PER_CLASS}")
-    print(f"Filter size: {REQ_W}x{REQ_H}\n")
+
+    if SIZE_FILTER:
+        print(f"Filter size: {REQ_W}x{REQ_H}\n")
+    else:
+        print(f"Filter size: OFF (all sizes allowed)\n")
 
     for cdir in sorted(class_dirs, key=lambda p: p.name.lower()):
         all_images = [
@@ -148,12 +159,18 @@ def main():
         total_valid = len(valid_images)
 
         if total_valid == 0:
-            print(f"[SKIP] {cdir.name}: 0 valid images ({REQ_W}x{REQ_H}) out of {total_all}")
+            if SIZE_FILTER:
+                print(f"[SKIP] {cdir.name}: 0 valid images ({REQ_W}x{REQ_H}) out of {total_all}")
+            else:
+                print(f"[SKIP] {cdir.name}: 0 images out of {total_all}")
             continue
 
         if total_valid < N_PER_CLASS:
             chosen = valid_images
-            print(f"[WARN] {cdir.name}: only {total_valid} valid images ({REQ_W}x{REQ_H}) out of {total_all}")
+            if SIZE_FILTER:
+                print(f"[WARN] {cdir.name}: only {total_valid} valid images ({REQ_W}x{REQ_H}) out of {total_all}")
+            else:
+                print(f"[WARN] {cdir.name}: only {total_valid} images out of {total_all}")
         else:
             chosen = random.sample(valid_images, N_PER_CLASS)
 
