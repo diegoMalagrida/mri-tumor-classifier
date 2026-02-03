@@ -1,5 +1,5 @@
 // Global variables
-const URL_MODEL = "../model/";
+const URL_MODEL = "../models/model_1/";
 let model;
 let fullManifest; // json with iamges for galery
 

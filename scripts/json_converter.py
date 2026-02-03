@@ -12,12 +12,10 @@ OUT_JSON = Path("categories.json")
 # Extensiones de imagen a incluir
 IMG_EXTS = {".jpg", ".jpeg", ".png"}
 
-# Si quieres que el "name" sea el nombre de carpeta "bonito":
 #   "glioma" -> "Glioma", "notumor" -> "Notumor"
 TITLE_CASE_NAME = True
 
-# Si quieres poner un base_path distinto (por ejemplo "../dataset/Testing/"):
-# Déjalo en None para que use ROOT_DIR tal cual.
+# Dejar en None para que use ROOT_DIR tal cual.
 BASE_PATH_OVERRIDE = None
 # ====================
 
@@ -25,7 +23,7 @@ BASE_PATH_OVERRIDE = None
 def prettify_name(folder_name: str) -> str:
     if not TITLE_CASE_NAME:
         return folder_name
-    # Ajustes simples tipo tu ejemplo (glioma->Glioma, notumor->Notumor)
+    # (glioma->Glioma, notumor->Notumor)
     return folder_name[:1].upper() + folder_name[1:]
 
 

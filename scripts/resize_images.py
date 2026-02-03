@@ -12,7 +12,7 @@ SEED = 42
 TARGET_W = 512
 TARGET_H = 512
 
-# Recommended: keep aspect ratio + pad to 512x512
+# Keep aspect ratio + pad to 512x512
 KEEP_ASPECT_AND_PAD = True
 
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}

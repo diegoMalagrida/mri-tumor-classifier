@@ -124,7 +124,6 @@ img#preview {
 #label-container {
   margin-top: 1rem;
   height: 15rem;
-  /* Fixed height for 4 prediction items */
   overflow: hidden;
 }
 
