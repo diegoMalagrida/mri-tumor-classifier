@@ -172,7 +172,7 @@ async function runFullValidation() {
       try {
         const img = await loadImageElement(item.path);
 
-        const prediction = await tf.tidy(() => model.predict(img));
+        const prediction = await model.predict(img);
 
         let best = prediction[0];
         for (const p of prediction) {
