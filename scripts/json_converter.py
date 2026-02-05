@@ -2,20 +2,18 @@ import json
 from pathlib import Path
 
 # ====== CONFIG ======
-# Carpeta que contiene las subcarpetas (clases)
-# Ejemplo: Path("../dataset/Testing")
 ROOT_DIR = Path("dataset/Testing")
 
-# Donde guardar el JSON
+# Where to save the JSON
 OUT_JSON = Path("categories.json")
 
-# Extensiones de imagen a incluir
+# Image extensions to include
 IMG_EXTS = {".jpg", ".jpeg", ".png"}
 
 #   "glioma" -> "Glioma", "notumor" -> "Notumor"
 TITLE_CASE_NAME = True
 
-# Dejar en None para que use ROOT_DIR tal cual.
+# Leave as None to use ROOT_DIR as-is.
 BASE_PATH_OVERRIDE = None
 # ====================
 
@@ -32,17 +30,17 @@ def list_images(folder: Path):
         p.name for p in folder.iterdir()
         if p.is_file() and p.suffix.lower() in IMG_EXTS
     ]
-    # Orden natural simple por nombre (lexicográfico)
+    # Simple natural ordering by name (lexicographic)
     files.sort()
     return files
 
 
 def main():
     if not ROOT_DIR.exists():
-        raise FileNotFoundError(f"No existe la carpeta: {ROOT_DIR}")
+        raise FileNotFoundError(f"Folder does not exist: {ROOT_DIR}")
 
     if not ROOT_DIR.is_dir():
-        raise NotADirectoryError(f"No es una carpeta: {ROOT_DIR}")
+        raise NotADirectoryError(f"Not a folder: {ROOT_DIR}")
 
     class_dirs = [d for d in ROOT_DIR.iterdir() if d.is_dir()]
     class_dirs.sort(key=lambda p: p.name.lower())
@@ -69,10 +67,10 @@ def main():
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
-    print(f"[OK] JSON generado: {OUT_JSON}")
-    print(f"     Carpetas detectadas: {len(categories)}")
+    print(f"[OK] JSON generated: {OUT_JSON}")
+    print(f"     Folders detected: {len(categories)}")
     total_imgs = sum(len(c["samples"]) for c in categories)
-    print(f"     Total imágenes listadas: {total_imgs}")
+    print(f"     Total images listed: {total_imgs}")
     print(f"     base_path: {base_path}")
 
 
