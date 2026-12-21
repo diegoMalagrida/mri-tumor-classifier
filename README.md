@@ -4,7 +4,7 @@ A brain tumor MRI image classifier built with **Teachable Machine** (transfer le
 This project was created for the *AI* course and focuses on dataset preparation, model training/validation, and lightweight deployment on the web.
 
 ## Demo
-https://diegomalagrida.me/mri-tumor-classifier/app/
+https://diegomalagrida.github.io/mri-tumor-classifier/app/
 
 ## About
 
